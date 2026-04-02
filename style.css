@@ -1,0 +1,146 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+.li{
+    list-style: none;
+}
+
+.a{
+    text-decoration: none;
+}
+
+
+.card{
+    width: 500px;
+    min-height: 300px;
+    border: 1px solid;
+    margin:250px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    background-color: white;
+    padding: 20px;
+    border-radius: 20px;
+}
+
+.form{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+}
+
+.input{
+width: 100%;
+height: 40px;
+}
+
+.submit{
+    width: 120px;
+    height: 40px;
+    border-radius: 2px;
+    color: white;
+    background-color: black;
+    border: none;
+}
+
+ul{
+    margin-top: 20px;
+    width: 90%;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.li,
+.items{
+    display: flex;
+    font-size: 20px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+li{
+    border: 1px solid;
+    width: 100%;
+    justify-content: space-between;
+    border-radius: 10px;
+}
+
+.message{
+    display: block;
+    color: red;
+}
+
+body {
+    background: black;
+    overflow: hidden;
+}
+
+/* слой 1 */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    width: 200%;
+    height: 200%;
+    top: -50%;
+    left: -50%;
+    background-image: radial-gradient(white 1px, transparent 1px);
+    background-size: 50px 50px;
+    z-index: -1;
+}
+
+/* медленные звезды вверх */
+body::before {
+    animation: moveUp 60s linear infinite;
+    opacity: 0.5;
+}
+
+/* быстрые звезды вниз */
+body::after {
+    background-size: 100px 100px;
+    animation: moveDown 40s linear infinite;
+    opacity: 0.3;
+}
+
+/* дополнительный слой через html не нужен — делаем через box-shadow */
+html {
+    position: relative;
+}
+
+html::before {
+    content: "";
+    position: fixed;
+    width: 200%;
+    height: 200%;
+    top: -50%;
+    left: -50%;
+    background-image: radial-gradient(white 1px, transparent 1px);
+    background-size: 80px 80px;
+    animation: moveDiagonal 80s linear infinite;
+    opacity: 0.4;
+    z-index: -1;
+}
+
+/* анимации */
+@keyframes moveUp {
+    from { transform: translateY(0); }
+    to { transform: translateY(-1000px); }
+}
+
+@keyframes moveDown {
+    from { transform: translateY(0); }
+    to { transform: translateY(1000px); }
+}
+
+@keyframes moveDiagonal {
+    from { transform: translate(0, 0); }
+    to { transform: translate(-1000px, -1000px); }
+}
